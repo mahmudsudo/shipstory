@@ -5,6 +5,7 @@ import { buildGitHubYearData } from '../../src/lib/github'
 const usernameSchema = z.string().trim().regex(/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/)
 const API = 'https://api.github.com'
 const USER_AGENT = 'ShipStory/0.2.0 (+https://github.com)'
+const GITHUB_TOKEN = process.env.GITHUB_TOKEN
 const MAX_REPOSITORIES = 300
 const MAX_EVENTS = 300
 const PER_PAGE = 100
@@ -22,6 +23,7 @@ async function githubGet<T>(path: string): Promise<{ data: T; nextPage: boolean 
       Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28',
       'User-Agent': USER_AGENT,
+      ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
     },
     signal: AbortSignal.timeout(15_000),
   })
