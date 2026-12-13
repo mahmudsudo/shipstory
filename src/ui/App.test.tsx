@@ -41,6 +41,15 @@ describe('ShipStory landing page', () => {
     await user.type(screen.getByRole('textbox', { name: /github username/i }), 'octocat')
     await user.click(screen.getByRole('button', { name: /unwrap my year/i }))
     expect(await screen.findByText('21')).toBeInTheDocument()
-    expect(fetchMock).toHaveBeenCalledWith('/.netlify/functions/github?username=octocat')
+    expect(fetchMock).toHaveBeenCalledWith('/api/github?username=octocat')
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/story',
+      expect.objectContaining({
+        method: 'POST',
+        headers: expect.objectContaining({
+          'Content-Type': 'application/json',
+        }),
+      }),
+    )
   })
 })

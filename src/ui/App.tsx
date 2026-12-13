@@ -51,7 +51,7 @@ export default function App() {
     if (!/^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/.test(clean)) { setStatus('Enter a valid GitHub username (letters, numbers and hyphens).'); return }
     setLoading(true); setRecap(null); setStatus(`Looking through public GitHub data for @${clean}…`)
     try {
-      const response = await fetch(`/.netlify/functions/github?username=${encodeURIComponent(clean)}`)
+      const response = await fetch(`/api/github?username=${encodeURIComponent(clean)}`)
       const payload = await response.json() as GitHubYearData | { error?: string }
       if (!response.ok) throw new Error('error' in payload ? payload.error : 'GitHub analysis failed. Please try again.')
       const data = payload as GitHubYearData
